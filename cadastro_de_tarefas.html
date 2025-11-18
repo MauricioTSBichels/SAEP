@@ -1,0 +1,82 @@
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro de Tarefas</title>
+<style>
+  body { margin: 0; font-family: Arial; background: #f2f2f2; }
+  header { background: #0066cc; padding: 15px; color: white; display: flex; gap: 30px; }
+  a {size: 60px; padding: 15px; color: white; display: flex; gap: 50px; }
+  .container { padding: 20px; }
+  .cadastro { background: white; padding: 20px; max-width: 300px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+  button { padding: 10px; background: #0066cc; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <a>gerenciamento de tarefas</a>
+  <a href="cadastro_usuarios.html">Cadastro de usuários</a>
+  <a href="cadastro_de_tarefas.html">Cadastro de tarefas</a>
+  <a href="gerenciar_tarefas.html">Gerenciar tarefas</a>
+</header>
+
+<div class="container">
+  <div class="cadastro">
+    <form id="formTarefa" style="display:flex; flex-direction:column; gap:10px;">
+
+      <text>Descrição:</text>
+      <input id="descricao" type="text" placeholder="Descrição">
+
+      <text>Setor:</text>
+      <input id="setor" type="text" placeholder="Setor">
+
+      <text>Usuário:</text>
+      <select id="usuario"></select>
+
+      <text>Prioridade:</text>
+      <select id="prioridade">
+        <option>Baixa</option>
+        <option>Média</option>
+        <option>Alta</option>
+      </select>
+
+      <button type="button" id="btnCadastrarTarefa">Cadastrar</button>
+
+    </form>
+  </div>
+</div>
+
+<script>
+
+let usuariosDB = JSON.parse(localStorage.getItem("usuariosDB")) || [];
+
+let tarefasDB = JSON.parse(localStorage.getItem("tarefasDB")) || [];
+
+let selectUser = document.getElementById("usuario");
+usuariosDB.forEach(u => {
+  let opt = document.createElement("option");
+  opt.innerText = u.nome;
+  selectUser.appendChild(opt);
+});
+
+// Cadastrar tarefa
+document.getElementById("btnCadastrarTarefa").onclick = () => {
+  let descricao = document.getElementById("descricao").value;
+  let setor = document.getElementById("setor").value;
+  let usuario = document.getElementById("usuario").value;
+  let prioridade = document.getElementById("prioridade").value;
+
+  let sql = `INSERT INTO tarefas (descricao, setor, usuario, prioridade) VALUES ('${descricao}', '${setor}', '${usuario}', '${prioridade}');`;
+
+  tarefasDB.push({ descricao, setor, usuario, prioridade, sql });
+  localStorage.setItem("tarefasDB", JSON.stringify(tarefasDB));
+
+  alert("Tarefa cadastrada com sucesso!");
+};
+
+</script>
+
+</body>
+</html>
